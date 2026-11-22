@@ -1,5 +1,7 @@
 # Sports Video Player Action Recognition & Court Zone Tracking
 
+**[Open the CourtVision presentation website](https://lushadowx.github.io/sports-action-recognition/)** · [Video lab](https://lushadowx.github.io/sports-action-recognition/#lab) · [Results](https://lushadowx.github.io/sports-action-recognition/#results) · [Model and dataset](https://lushadowx.github.io/sports-action-recognition/#model)
+
 A computer vision system for sports analytics that:
 
 1. **Recognises player actions** — *serving, running, smashing, volleying* — from video clips using a

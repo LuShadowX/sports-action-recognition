@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f9faff" />
+    <meta
+      name="description"
+      content="Explore five real sports clips, a trained action recognition model, court tracking and the results of testing on UCF101."
+    />
+    <title>CourtVision — Sports in motion</title>
+    <link rel="icon" href="assets/mark.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="facts.js"></script>
+    <script defer src="clips.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="navwrap">
+        <a class="brand" href="#overview"
+          ><img src="assets/mark.svg" alt="" />CourtVision</a
+        >
+        <nav aria-label="Sections">
+          <a href="#overview" class="active">Overview</a
+          ><a href="#lab">Video lab</a><a href="#results">Results</a
+          ><a href="#model">Model &amp; data</a>
+        </nav>
+        <a
+          class="github"
+          href="https://github.com/LuShadowX/sports-action-recognition"
+          target="_blank"
+          rel="noopener"
+          ><span data-icon="github"></span>GitHub</a
+        >
+      </div>
+    </header>
+    <main id="main">
+      <section id="overview" class="hero">
+        <div class="heroimage" aria-hidden="true"></div>
+        <div class="herocopy">
+          <div class="eyebrow heroey"><i></i> Sports action recognition</div>
+          <h1>SPORTS IN<br /><em>MOTION.</em></h1>
+          <p>
+            How a neural network reads a sports clip, recognises the action and
+            tracks players across a court.
+          </p>
+          <div class="heroactions">
+            <button class="lime" id="demo">
+              <span data-icon="play"></span>Play tracking demo</button
+            ><a href="#lab" class="herolink">Explore the video lab</a>
+          </div>
+        </div>
+        <div class="coverlabel">
+          <span data-icon="focus"></span> Tennis · cover artwork
+        </div>
+      </section>
+      <section class="metrics wrap" aria-label="Project statistics">
+        <div>
+          <span class="metric-title"
+            ><span data-icon="target"></span>Test accuracy</span
+          ><strong>93.15<small>%</small></strong
+          ><span>367 of 394 clips correct</span>
+        </div>
+        <div>
+          <span class="metric-title"
+            ><span data-icon="activity"></span>Macro F1 score</span
+          ><strong>0.935</strong><span>Average across four actions</span>
+        </div>
+        <div>
+          <span class="metric-title"
+            ><span data-icon="film"></span>Test dataset</span
+          ><strong>394</strong><span>Held-out UCF101 videos</span>
+        </div>
+        <div>
+          <span class="metric-title"
+            ><span data-icon="speed"></span>Tracking speed</span
+          ><strong>32.3 <small>FPS</small></strong
+          ><span>Aerial tennis demo · Tesla T4</span>
+        </div>
+      </section>
+      <section class="wrap section" id="lab">
+        <div class="sectionhead">
+          <div>
+            <span class="eyebrow"><i></i> Clip explorer</span>
+            <h2>THE VIDEO LAB<span>.</span></h2>
+          </div>
+          <span class="sectionmeta"
+            ><span data-icon="film"></span> 5 sports clips</span
+          >
+        </div>
+        <p class="intro">
+          Pick a sport to play a test clip and inspect the model’s prediction.
+        </p>
+        <div class="cards" id="cards"></div>
+        <div class="trackingcall">
+          <span class="trackicon" data-icon="focus"></span>
+          <div>
+            <b>Beyond the action label</b>
+            <p>
+              See player IDs, court zones and the minimap on real match footage.
+            </p>
+          </div>
+          <button id="demo2" class="plainbtn">
+            View tracking demo <span data-icon="play"></span>
+          </button>
+        </div>
+      </section>
+      <section class="resultsband" id="results">
+        <div class="wrap section">
+          <div class="sectionhead">
+            <div>
+              <span class="eyebrow"><i></i> Evaluation</span>
+              <h2>INSIDE THE RESULTS<span>.</span></h2>
+            </div>
+            <a
+              class="textlink"
+              href="https://github.com/LuShadowX/sports-action-recognition/tree/main/results"
+              >Result files <span data-icon="file"></span
+            ></a>
+          </div>
+          <p class="intro">
+            The project evaluated four motion categories on held-out video
+            groups. Explore how learning progressed and where the classifier
+            made mistakes.
+          </p>
+          <div class="graphgrid">
+            <article class="panel">
+              <div class="panelhead">
+                <h3>Training history</h3>
+                <div class="switch" id="historySwitch">
+                  <button aria-pressed="true" data-key="acc">Accuracy</button
+                  ><button aria-pressed="false" data-key="loss">Loss</button>
+                </div>
+              </div>
+              <div class="legend">
+                <span><i></i>Training</span><span><i></i>Validation</span>
+              </div>
+              <div id="linechart"></div>
+              <p class="note" id="chartnote"></p>
+            </article>
+            <article class="panel">
+              <div class="panelhead">
+                <h3>Confusion matrix</h3>
+                <span class="smalltag">Test set</span>
+              </div>
+              <p class="matrixhint">
+                Rows show the true action. Columns show the prediction.
+              </p>
+              <div id="matrix"></div>
+              <p class="note" id="matrixnote" aria-live="polite"></p>
+            </article>
+          </div>
+          <details class="details">
+            <summary>Compare model speed and accuracy <span>+</span></summary>
+            <div class="tablewrap">
+              <table id="comparison">
+                <caption>
+                  Selected configurations from the repository’s comparison run
+                  on a Tesla T4. Throughput measures model processing only.
+                </caption>
+                <thead>
+                  <tr>
+                    <th>Model</th>
+                    <th>Validation</th>
+                    <th>Test</th>
+                    <th>Frames/s</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+      </section>
+      <section class="section wrap" id="model">
+        <div class="sectionhead">
+          <div>
+            <span class="eyebrow"><i></i> Architecture</span>
+            <h2>HOW IT WORKS<span>.</span></h2>
+          </div>
+          <a
+            class="textlink"
+            href="https://colab.research.google.com/github/LuShadowX/sports-action-recognition/blob/main/notebooks/Sports_Action_Recognition_Colab.ipynb"
+            >Open in Colab <span data-icon="code"></span
+          ></a>
+        </div>
+        <p class="intro">
+          One network describes each frame. A second network reads the sequence
+          to decide which motion it shows.
+        </p>
+        <div class="pipeline">
+          <div>
+            <span data-icon="film"></span>
+            <h3>Sample the clip</h3>
+            <p>
+              Take 16 frames across the clip and crop each to 160 × 160 pixels.
+            </p>
+          </div>
+          <div>
+            <span data-icon="layers"></span>
+            <h3>Encode each frame</h3>
+            <p>
+              ResNet-50 turns each image into a vector of 2,048 visual features.
+            </p>
+          </div>
+          <div>
+            <span data-icon="activity"></span>
+            <h3>Read the motion</h3>
+            <p>
+              A two-layer bidirectional LSTM reads the sequence in both
+              directions.
+            </p>
+          </div>
+          <div>
+            <span data-icon="target"></span>
+            <h3>Predict the action</h3>
+            <p>
+              Attention weights the frames. A classifier scores the four
+              possible actions.
+            </p>
+          </div>
+        </div>
+        <div class="sourcegrid">
+          <article class="dataset panel">
+            <span class="eyebrow">UCF101</span>
+            <h3>From ten classes to four actions</h3>
+            <p>
+              The original dataset contains 13,320 clips across 101 classes.
+              This project uses ten sports classes and groups them by the motion
+              they share.
+            </p>
+            <div id="groups"></div>
+            <p class="note">
+              Select a motion to see its original classes. Counts refer to the
+              394 test clips.
+            </p>
+            <div class="splitnote">
+              <b>How the split works</b>
+              <div class="splitbar" aria-hidden="true">
+                <i></i><i></i><i></i>
+              </div>
+              <p>
+                Clips from a source group stay together. Across 1,392 selected
+                clips, 826 go to training, 172 to validation and 394 to testing.
+                Groups 1–7 form the test set.
+              </p>
+            </div>
+            <a class="textlink" href="https://www.crcv.ucf.edu/data/UCF101.php"
+              >UCF101 dataset <span data-icon="file"></span
+            ></a>
+          </article>
+          <article class="codepanel">
+            <div class="codehead">
+              <span data-icon="code"></span>
+              <h3>Inside the model code</h3>
+            </div>
+            <div class="codetabs" id="codetabs"></div>
+            <div class="filename" id="filename"></div>
+            <pre tabindex="0"><code id="sourcecode"></code></pre>
+            <div class="codefoot">
+              <p id="codecaption"></p>
+              <a id="sourcelink" href="#">Full file on GitHub</a>
+            </div>
+          </article>
+        </div>
+        <details class="details">
+          <summary>What the model can miss <span>+</span></summary>
+          <div class="detailcopy">
+            The action label describes the whole clip. Each tracked player has a
+            position and ID, while everyone in the frame shares one action
+            prediction. A close-up serve in the project’s real-world tests was
+            classified as volleying. Camera angle and movement can differ from
+            the training clips. Court distances in metres also depend on four
+            manually calibrated court corners.
+          </div>
+        </details>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap foot">
+        <a class="brand" href="#overview"
+          ><img src="assets/mark.svg" alt="" />CourtVision</a
+        ><span>Sports action recognition &amp; court tracking</span
+        ><a href="https://github.com/LuShadowX">Lukshya Supyal · GitHub</a>
+      </div>
+    </footer>
+    <dialog id="viewer" aria-labelledby="dialogtitle">
+      <div class="dialoghead">
+        <div>
+          <div class="eyebrow" id="dialogtag"></div>
+          <h2 id="dialogtitle"></h2>
+        </div>
+        <button class="close" aria-label="Close video" id="close">×</button>
+      </div>
+      <div class="dialogcontent" id="dialogcontent"></div>
+    </dialog>
+  </body>
+</html>
