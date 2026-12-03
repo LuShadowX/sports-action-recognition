@@ -34,6 +34,17 @@ const clips = [
       "Single-view center crop, 16 frames. Computed on the bundled clip using the released checkpoint.",
   },
   {
+    id: "tennis-serve-tracking",
+    sport: "Tennis serve",
+    cardLabel: "Player tracking",
+    video: "media/tennis-serve-tracking.mp4",
+    poster: "media/tennis-serve-tracking-poster.jpg",
+    thumbnail: "media/tennis-serve-tracking.jpg",
+    source: "https://mixkit.co/free-stock-video/tennis-players-at-an-outdoor-court-869/",
+    duration: 6,
+    tracking: true,
+  },
+  {
     id: "basketball",
     sport: "Basketball",
     datasetClass: "BasketballDunk",

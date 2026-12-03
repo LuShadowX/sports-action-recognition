@@ -32,6 +32,8 @@ document
 const cardList = $("#cards");
 clips.forEach((clip, index) => {
   const card = document.createElement("button");
+  const cardLabel =
+    clip.cardLabel || clip.datasetClass.replace(/([a-z])([A-Z])/g, "$1 $2");
   card.className = "clipcard";
   card.setAttribute(
     "aria-label",
@@ -39,7 +41,7 @@ clips.forEach((clip, index) => {
   );
   card.innerHTML =
     '<span class="thumb"><img loading="lazy" src="' +
-    clip.poster +
+    (clip.thumbnail || clip.poster) +
     '" alt=""><span class="playcircle">' +
     icon("play") +
     '</span><span class="timing">0:' +
@@ -47,7 +49,7 @@ clips.forEach((clip, index) => {
     "</span></span><strong>" +
     clip.sport +
     '</strong><span class="cardmeta">' +
-    clip.datasetClass.replace(/([a-z])([A-Z])/g, "$1 $2") +
+    cardLabel +
     "</span>";
   card.onclick = () => showClip(index);
   cardList.append(card);
@@ -86,12 +88,9 @@ function bars(values) {
     )
     .join("");
 }
-function showClip(index) {
-  const c = clips[index];
+function testClipContent(c) {
   const peak = c.attention.indexOf(Math.max(...c.attention));
-  dialog(
-    "UCF101 / test split 1",
-    c.sport,
+  return (
     '<div class="playergrid"><div>' +
       playVideo(c.video, c.poster, c.sport + " sample") +
       '<div class="sourcecaption">' +
@@ -117,7 +116,25 @@ function showClip(index) {
       (peak + 1) +
       " received the largest attention weight (" +
       pct(c.attention[peak]) +
-      ") when the model combined the sequence.</p></div>" +
+      ") when the model combined the sequence.</p></div>"
+  );
+}
+function trackingClipContent(clip) {
+  return (
+    '<div class="playergrid trackingclip"><div>' +
+    playVideo(clip.video, clip.poster, "Tennis serve with player IDs and recorded action scores") +
+    '<div class="sourcecaption">Footage from <a href="' +
+    clip.source +
+    '">Mixkit</a></div></div>' +
+    "<p>Watch P1 serve while the boxes follow both players. The score panel describes the recent video frames.</p></div>"
+  );
+}
+function showClip(index) {
+  const c = clips[index];
+  dialog(
+    c.tracking ? "Action recognition and player tracking" : "UCF101 / test split 1",
+    c.sport,
+    (c.tracking ? trackingClipContent(c) : testClipContent(c)) +
       '<div class="dialogfoot"><button class="plainbtn" id="prev">Previous clip</button><span>' +
       (index + 1) +
       " / " +

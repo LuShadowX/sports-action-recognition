@@ -347,7 +347,7 @@ dialog h2 {
 }
 .cards {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 16px;
 }
 .clipcard {
@@ -796,6 +796,12 @@ dialog h2 {
   gap: 20px;
   align-items: start;
 }
+.trackingclip {
+  grid-template-columns: 1fr;
+}
+.trackingclip p {
+  margin: 0;
+}
 .playergrid video {
   display: block;
   width: 100%;
@@ -898,6 +904,7 @@ dialog h2 {
 }
 @media (max-width: 950px) {
   .cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 10px;
   }
   .panel,
